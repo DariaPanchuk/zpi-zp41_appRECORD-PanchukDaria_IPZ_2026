@@ -1,0 +1,98 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Embedded Document Viewer</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        display: flex;
+        margin: 10px;
+      }
+
+      #viewer {
+        flex: 1;
+        min-width: 0;
+        height: 95vh;
+        object-fit: contain;
+        object-position: center top;
+        border-radius: 5px;
+        background-color: rgb(255, 251, 229);
+      }
+
+      button {
+        padding: 20px 20px;
+        margin: 0 10px 10px 0;
+        font-size: 14px;
+        cursor: pointer;
+        border: none;
+        border-radius: 5px;
+        background-color: rgb(255, 251, 229);
+      }
+
+      button:hover,
+      button:focus {
+        color: #fff;
+        background-color: rgb(162, 143, 237);
+      }
+
+      div {
+        display: flex;
+        flex-direction: column;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Buttons to load different documents -->
+    <div>
+      <button onclick="loadDocument('./section2/1/1.gif')">Goal site</button>
+      <button onclick="loadDocument('./section2/1/2.png')">
+        Image and run
+      </button>
+      <button onclick="loadDocument('./section2/1/3.png')">
+        Restart container
+      </button>
+      <button onclick="loadDocument('./section2/2/site.png')">
+        Challenge site
+      </button>
+      <button onclick="loadDocument('./section2/2/d1.png')">
+        Node Dockerfile
+      </button>
+      <button onclick="loadDocument('./section2/2/d2.png')">
+        Python Dockerfile
+      </button>
+      <button onclick="loadDocument('./section2/2/biuldi1.png')">
+        Node Image
+      </button>
+      <button onclick="loadDocument('./section2/2/buildi2.png')">
+        Python Image
+      </button>
+      <button onclick="loadDocument('./section2/2/pycont.png')">
+        Python Container
+      </button>
+      <button onclick="loadDocument('./section2/2/del.png')">
+        Delete containers and images
+      </button>
+    </div>
+
+    <!-- Embedded window (iframe) -->
+    <img id="viewer" alt="Screenshot" hidden />
+
+    <!-- JavaScript to change iframe source -->
+    <script>
+      function loadDocument(url) {
+        const base =
+          window.location.hostname === "dariapanchuk.github.io"
+            ? "https://dariapanchuk.github.io/zpi-zp41_appRECORD-PanchukDaria_WEB_2026/"
+            : document.baseURI;
+
+        const viewer = document.getElementById("viewer");
+
+        viewer.src = new URL(url, base).href;
+        viewer.hidden = false;
+      }
+    </script>
+  </body>
+</html>

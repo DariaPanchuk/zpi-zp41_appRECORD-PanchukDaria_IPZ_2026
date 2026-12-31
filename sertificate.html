@@ -1,0 +1,42 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Embedded Document Viewer</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        display: flex;
+        margin: 10px;
+      }
+
+      div {
+        display: flex;
+        flex-direction: column;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Buttons to load different documents -->
+    <div>
+      <img src="./sertificate.jpg" alt="sertificate" width="600" />
+    </div>
+
+    <!-- Embedded window (iframe) -->
+    <iframe id="viewer" src="" frameborder="0"></iframe>
+
+    <!-- JavaScript to change iframe source -->
+    <script>
+      function loadDocument(url) {
+        const base =
+          window.location.hostname === "dariapanchuk.github.io"
+            ? "https://dariapanchuk.github.io/zpi-zp41_appRECORD-PanchukDaria_WEB_2026/"
+            : document.baseURI;
+
+        document.getElementById("viewer").src = new URL(url, base).href;
+      }
+    </script>
+  </body>
+</html>

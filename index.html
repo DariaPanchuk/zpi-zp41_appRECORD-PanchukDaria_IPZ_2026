@@ -1,0 +1,75 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Звітний документ</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        display: flex;
+        flex-direction: column;
+        align-items: center;
+        justify-content: center;
+        height: 100vh;
+        margin: 0;
+      }
+
+      #viewer {
+        width: 100%;
+        height: 500px;
+        border: none;
+        margin-top: 20px;
+        background-color: rgb(245, 246, 243);
+      }
+
+      button {
+        padding: 10px 20px;
+        margin: 10px;
+        font-size: 16px;
+        cursor: pointer;
+        border: none;
+        border-radius: 5px;
+        background-color: rgb(245, 246, 243);
+      }
+
+      button:hover,
+      button:focus {
+        color: #fff;
+        background-color: rgb(162, 143, 237);
+      }
+    </style>
+  </head>
+
+  <body>
+    <h1>Звіти з лабораторних робіт з дисципліни "Інфраструктура ПЗ"</h1>
+    <h2>Студента групи ЗПІ-зп41 Д. Панчук</h2>
+
+    <!-- Buttons to load different documents -->
+    <div>
+      <button onclick="loadDocument('./s1.html')">Секція 1</button>
+      <button onclick="loadDocument('./s2.html')">Секція 2</button>
+      <button onclick="loadDocument('./s3.html')">Секція 3</button>
+      <button onclick="loadDocument('./s4.html')">Секція 4</button>
+      <button onclick="loadDocument('./s5.html')">Секція 5</button>
+      <button onclick="loadDocument('./s6.html')">Секція 6</button>
+      <button onclick="loadDocument('./s8.html')">Секція 8</button>
+      <button onclick="loadDocument('./s9.html')">Секція 9</button>
+      <button onclick="loadDocument('./s12.html')">Секція 12</button>
+      <button onclick="loadDocument('./s13.html')">Секція 13</button>
+      <button onclick="loadDocument('./s14.html')">Секція 14</button>
+      <button onclick="loadDocument('./s15.html')">Секція 15</button>
+      <button onclick="loadDocument('./sertificate.html')">Сертифікат</button>
+    </div>
+
+    <!-- Embedded window (iframe) -->
+    <iframe id="viewer" src="" frameborder="0"></iframe>
+
+    <!-- JavaScript to change iframe source -->
+    <script>
+      function loadDocument(url) {
+        document.getElementById("viewer").src = url;
+      }
+    </script>
+  </body>
+</html>

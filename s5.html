@@ -1,0 +1,86 @@
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Embedded Document Viewer</title>
+    <style>
+      body {
+        font-family: Arial, sans-serif;
+        display: flex;
+        margin: 10px;
+      }
+
+      #viewer {
+        flex: 1;
+        min-width: 0;
+        height: 95vh;
+        object-fit: contain;
+        object-position: center top;
+        border-radius: 5px;
+        background-color: rgb(255, 251, 229);
+      }
+
+      button {
+        padding: 20px 20px;
+        margin: 0 10px 10px 0;
+        font-size: 14px;
+        cursor: pointer;
+        border: none;
+        border-radius: 5px;
+        background-color: rgb(255, 251, 229);
+      }
+
+      button:hover,
+      button:focus {
+        color: #fff;
+        background-color: rgb(162, 143, 237);
+      }
+
+      div {
+        display: flex;
+        flex-direction: column;
+      }
+    </style>
+  </head>
+
+  <body>
+    <!-- Buttons to load different documents -->
+    <div>
+      <button onclick="loadDocument('./section5/ntw_mongo.png')">
+        Create network and mongodb container
+      </button>
+      <button onclick="loadDocument('./section5/back.png')">
+        Build image and run container backend
+      </button>
+      <button onclick="loadDocument('./section5/front.png')">
+        Build image frontend
+      </button>
+      <button onclick="loadDocument('./section5/runfront.png')">
+        Run frontend container
+      </button>
+      <button onclick="loadDocument('./section5/containers.png')">
+        List all containers
+      </button>
+      <button onclick="loadDocument('./section5/site.gif')">Live site</button>
+    </div>
+
+    <!-- Embedded window (iframe) -->
+    <img id="viewer" alt="Screenshot" hidden />
+
+    <!-- JavaScript to change iframe source -->
+    <script>
+      function loadDocument(url) {
+        const base =
+          window.location.hostname === "dariapanchuk.github.io"
+            ? "https://dariapanchuk.github.io/zpi-zp41_appRECORD-PanchukDaria_WEB_2026/"
+            : document.baseURI;
+
+        const viewer = document.getElementById("viewer");
+
+        viewer.src = new URL(url, base).href;
+        viewer.hidden = false;
+      }
+    </script>
+  </body>
+</html>
